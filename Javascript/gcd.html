@@ -1,36 +1,57 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Greatest Commom Divisor</title>
-    <script type="text/javascript">
-    var n1;
-
-    function gcd()
-    {
-        n1=document.myform.n1.value;
-        n1=parseInt(n1);
-        var flag=0;
-        
-        if(flag==0)
-        {
-            document.myform.result.value=n1+" is a prime number.";
-        }
-        else
-        {
-            document.myform.result.value=n1+" is not a prime number.";
-        }
-    }
-    
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greatest Common Divisor</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 440px; margin: 48px auto; padding: 0 16px; }
+    .row { margin-bottom: 12px; }
+    label { display: block; font-size: 14px; margin-bottom: 4px; }
+    input { width: 100%; padding: 8px 10px; box-sizing: border-box; }
+    button { padding: 9px 16px; cursor: pointer; }
+  </style>
 </head>
 <body>
-    <form name="myform">
-        <h1 align="centre">Prime Numbers</h1>
-        <hr color="black">
-        <center><u>Enter a number:</u><br><br>
-        Number 1: <input type="text" name="n1" value="" color="lavender"><br><br>
-        <input type="button" value="Check Prime" onclick="primeNo()" color="parrot green"><br><br>
-        Result: <input type="text" name="result" value="" color="magenta"><br><br>
-    </center>
-    </form>
-</body> 
+  <h1>Greatest Common Divisor (GCD)</h1>
+  <hr />
+  <form id="gcdForm">
+    <div class="row">
+      <label for="n1">Number 1</label>
+      <input type="number" id="n1" required />
+    </div>
+    <div class="row">
+      <label for="n2">Number 2</label>
+      <input type="number" id="n2" required />
+    </div>
+    <div class="row">
+      <button type="submit">Calculate GCD</button>
+    </div>
+    <div class="row">
+      <label for="result">Result</label>
+      <input type="text" id="result" readonly />
+    </div>
+  </form>
+
+  <script>
+    function computeGcd(a, b) {
+      a = Math.abs(Math.trunc(a));
+      b = Math.abs(Math.trunc(b));
+      while (b !== 0) {
+        const temp = b;
+        b = a % b;
+        a = temp;
+      }
+      return a;
+    }
+
+    document.getElementById("gcdForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const a = Number(document.getElementById("n1").value);
+      const b = Number(document.getElementById("n2").value);
+      const g = computeGcd(a, b);
+      document.getElementById("result").value = `GCD(${a}, ${b}) = ${g}`;
+    });
+  </script>
+</body>
 </html>

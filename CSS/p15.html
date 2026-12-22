@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Styled Form</title>
+<style>
+.form-container {
+    width: 400px;
+    padding: 20px;
+    border: 10px solid #135e8d;
+    margin: 30px;
+}
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #135e8d;
+    font-weight: bold auto;
+}
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #135e8d;
+    color: white;
+    border: none;
+}
+
+</style>
+</head>
+<body>
+<div class="form-container">
+<h2>Student Registration</h2>
+<form>
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name">
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email">
+
+    <button type="submit">Register</button>
+    <button class="disabled-button">Disabled</button>
+
+    
+</form>
+</div>
+</body>
+</html>

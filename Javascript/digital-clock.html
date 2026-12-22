@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    
+</head>
+<body>
+
+    <script>
+        const clock = document.getElementById("clock");
+        const dateDisplay = document.getElementById("date");
+
+        function updateClock() {
+            const now = new Date();
+            clock.textContent = new Intl.DateTimeFormat(undefined, {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false
+            }).format(now);
+            clock.dateTime = now.toISOString();
+            dateDisplay.textContent = new Intl.DateTimeFormat(undefined, {
+                dateStyle: "full"
+            }).format(now);
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
